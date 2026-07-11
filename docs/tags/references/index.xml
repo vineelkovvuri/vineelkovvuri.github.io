@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>References on Vineel Kovvuri</title>
+		<link>/tags/references/</link>
+		<description>Recent content in References on Vineel Kovvuri</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="/tags/references/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Firmware &amp; Systems Video Library</title>
+				<link>/bookmarks/firmware-videos/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/bookmarks/firmware-videos/</guid>
+				<description>A thumbnail library of curated firmware, platform security, systems, compiler, C and Rust talks.</description>
+			</item>
+			<item>
+				<title>Firmware Papers Library</title>
+				<link>/bookmarks/firmware-papers/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/bookmarks/firmware-papers/</guid>
+				<description>A searchable library of landmark firmware and platform security papers, whitepapers, slide decks and zine articles.</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,28 @@
+{{ partial "header.html" . }}
+
+{{ .Content }}
+
+{{ $pages := .Pages }}
+{{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+{{ $sections := slice
+  (dict "title" "References" "tag" "References")
+  (dict "title" "Tools" "tag" "Tools")
+  (dict "title" "Windows Setup" "tag" "WindowsSetup")
+  (dict "title" "Linux Setup" "tag" "LinuxSetup")
+  (dict "title" "Presentations" "tag" "Presentations")
+}}
+{{ range $sections }}
+{{ $tag := .tag }}
+<h1>{{ .title }}</h1>
+<ul style="list-style: none;">
+  {{ range (where $pages "Section" "!=" "") }}
+    {{ if and (eq .Section "bookmarks") (intersect .Params.tags (slice $tag) | len) }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+      </li>
+    {{ end }}
+  {{ end }}
+</ul>
+{{ end }}
+
+{{ partial "footer.html" . }}

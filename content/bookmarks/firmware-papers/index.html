@@ -1,0 +1,359 @@
+---
+title: "Firmware Papers Library"
+tags: ["References"]
+layout: "standalone"
+summary: "A searchable library of landmark firmware and platform security papers, whitepapers, slide decks and zine articles."
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Papers">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M11 8h7l4 4v12H11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M14 16h5M14 20h5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Firmware Papers</title>
+<style>
+:root {
+  --bg: #f7f7f8; --card: #fff; --fg: #111318; --muted: #646b78; --line: #e6e7eb;
+  --chip: #eceef2; --chip-on: #111318; --chip-on-fg: #fff; --accent: #4f6bed; --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0d11; --card: #14161c; --fg: #e9ebf0; --muted: #8a91a0; --line: #23262f;
+    --chip: #1b1e26; --chip-on: #e9ebf0; --chip-on-fg: #0c0d11; --accent: #8fa2ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 130px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+
+header {
+  position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+}
+.hwrap {
+  max-width: 1240px; margin: auto; display: grid; gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+.top { display: flex; align-items: center; gap: 10px; }
+.brand {
+  display: flex; align-items: center; gap: 9px; color: inherit; text-decoration: none;
+  font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+}
+.logo {
+  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+.brand .name { max-width: 38vw; overflow: hidden; text-overflow: ellipsis; }
+.search { flex: 1; position: relative; min-width: 0; }
+.search svg { position: absolute; left: 11px; top: 11px; opacity: .55; pointer-events: none; }
+.search input {
+  width: 100%; height: 40px; padding: 0 12px 0 36px; border-radius: 12px; outline: none;
+  border: 1px solid transparent; background: var(--chip); color: var(--fg); font: inherit;
+}
+.search input:focus { border-color: var(--accent); }
+.chips, .secnav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar, .secnav::-webkit-scrollbar { display: none; }
+.chip {
+  border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; white-space: nowrap;
+  background: var(--chip); font-size: 13px; font-weight: 500; line-height: 1;
+}
+.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-fg); }
+
+main { max-width: 1240px; margin: auto; padding: 8px 16px calc(40px + env(safe-area-inset-bottom)); }
+h2.fam {
+  margin: 26px 0 12px; color: var(--muted); font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
+.tile {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 16 / 10;
+  padding: 12px; border-radius: var(--r); color: #fff; text-decoration: none; overflow: hidden;
+  background: linear-gradient(135deg, hsl(var(--h) 60% 45%), hsl(calc(var(--h) + 45) 65% 28%));
+  transition: transform .2s ease;
+}
+.tile:hover { transform: translateY(-2px); }
+.tile::before {
+  content: ""; position: absolute; right: -18px; top: -18px; width: 90px; height: 110px; border-radius: 10px;
+  background: rgba(255,255,255,.12); transform: rotate(14deg);
+}
+.tile b { position: relative; font-size: 16px; letter-spacing: -.01em; }
+.tile span { position: relative; font-size: 12px; opacity: .85; }
+
+.strip {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 290px); gap: 14px;
+  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px; scrollbar-width: thin;
+}
+.strip .card { scroll-snap-align: start; }
+
+.grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; } }
+.card {
+  position: relative; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--card);
+  transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateY(-1px); }
+.row { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-right: 30px; }
+.kind, .badge {
+  padding: 4px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700; line-height: 1;
+  letter-spacing: .05em; text-transform: uppercase;
+}
+.kind { color: var(--kc); background: color-mix(in srgb, var(--kc) 14%, transparent); }
+.k-PDF { --kc: #dc2626; } .k-Slides { --kc: #ea580c; } .k-Paper { --kc: #2563eb; }
+.k-Article { --kc: #64748b; } .k-Code { --kc: #16a34a; } .k-Talk { --kc: #9333ea; }
+@media (prefers-color-scheme: dark) {
+  .k-PDF { --kc: #f87171; } .k-Slides { --kc: #fb923c; } .k-Paper { --kc: #60a5fa; }
+  .k-Article { --kc: #94a3b8; } .k-Code { --kc: #4ade80; } .k-Talk { --kc: #c084fc; }
+}
+.badge { background: var(--accent); color: #fff; }
+.rbtn {
+  position: absolute; z-index: 2; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13px; line-height: 1;
+  cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+}
+.rbtn:hover { color: var(--fg); }
+.rbtn[aria-pressed="true"] { background: #16a34a; border-color: #16a34a; color: #fff; }
+.card.read { background: color-mix(in srgb, var(--card) 55%, var(--bg)); }
+.card.read .t, .card.read .desc { color: var(--muted); }
+.t {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15.5px; line-height: 1.3;
+}
+.t::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+.t:focus-visible { outline: none; }
+.t:focus-visible::after { outline: 2px solid var(--accent); }
+.meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desc {
+  margin: 0; color: var(--muted); font-size: 13px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.strip .desc { -webkit-line-clamp: 2; }
+.ex { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ex a {
+  padding: 4px 9px; border-radius: 999px; background: var(--chip); color: var(--fg);
+  font-size: 12px; font-weight: 500; text-decoration: none;
+}
+.ex a:hover { background: var(--chip-on); color: var(--chip-on-fg); }
+
+.ghead h1 { margin: 14px 0 2px; font-size: 28px; letter-spacing: -.02em; }
+.sub { margin: 0 0 14px; color: var(--muted); }
+section > h2 { margin: 30px 0 14px; font-size: 19px; letter-spacing: -.01em; }
+h3.grp { margin: 20px 0 10px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.empty { padding: 60px 0; color: var(--muted); text-align: center; }
+footer { padding: 10px 16px 30px; color: var(--muted); font-size: 12px; text-align: center; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="top">
+      <a class="brand" href="#/" id="brand">
+        <span class="logo"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 1h7l5 5v9H1z"/><path d="M4 9h6M4 12h6"/></svg></span>
+        <span class="name" id="title">Papers</span>
+      </a>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search papers, authors, topics" autocomplete="off" enterkeyhint="search" aria-label="Search">
+      </label>
+    </div>
+    <div class="chips" role="toolbar" aria-label="Filters">
+      <button class="chip" data-f="picks" aria-pressed="false">★ Picks</button>
+      <button class="chip" data-f="pdf" aria-pressed="false">PDF only</button>
+      <button class="chip" data-f="unread" aria-pressed="false">Unread</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<script>
+(function () {
+const D = {"built":"2026-12-14","families":["Papers","Zines","Conference slides"],"guides":[{"id":"landmark-papers","file":"firmware-research-papers.md","name":"Landmark papers","family":"Papers","sections":[{"title":"Start here: surveys and big-picture papers","items":[{"t":"Intel x86 Considered Harmful","u":"https://blog.invisiblethings.org/papers/2015/x86_harmful.pdf","e":"2015","s":"The best single overview of the x86 platform trust problem: SMM, ME, Boot Guard, TXT, DMA","b":"","g":"","a":"Joanna Rutkowska (ITL)","ex":[],"k":"PDF"},{"t":"State Considered Harmful","u":"https://blog.invisiblethings.org/papers/2015/state_harmful.pdf","e":"2015","s":"Follow-up proposing a stateless laptop design","b":"","g":"","a":"Joanna Rutkowska","ex":[],"k":"PDF"},{"t":"Summary of Attacks Against BIOS and Secure Boot","u":"https://www.c7zero.info/stuff/DEFCON22-BIOSAttacks.pdf","e":"2014","s":"A catalog of every BIOS/UEFI attack class up to 2014","b":"","g":"","a":"Bulygin, Furtak, Bazhaniuk, Loucaides (Intel ATR)","ex":[],"k":"PDF"},{"t":"BIOS Security (whitepaper)","u":"https://www.legbacore.com/files/us-13/us-13-butterworth-bios-security-wp.pdf","e":"2013","s":"SPI flash protections, BIOS_CNTL, PRx, NIST 800-155","b":"","g":"","a":"Butterworth, Kallenberg, Kovah (MITRE)","ex":[],"k":"PDF"},{"t":"Intel SGX Explained","u":"https://eprint.iacr.org/2016/086","e":"2016","s":"~120 pages; also one of the best explanations of x86 paging, caches and the boot process","b":"","g":"","a":"Costan and Devadas (MIT)","ex":[],"k":"Paper"},{"t":"Intel TDX Demystified: A Top-Down Approach","u":"https://arxiv.org/abs/2303.15540","e":"2023","s":"How TDX, the TDX module and SEAM mode work","b":"","g":"","a":"Cheng et al.","ex":[],"k":"Paper"}]},{"title":"SMM (System Management Mode)","items":[{"t":"Using CPU System Management Mode to Circumvent OS Security Functions (slides)","u":"https://web.archive.org/web/20060525002839/http://cansecwest.com:80/slides06/csw06-duflot.ppt","e":"Duflot et al., CanSecWest 2006","s":"the first public SMM attack","b":"","g":"","a":"","ex":[],"k":"Slides"},{"t":"Attacking SMM Memory via Intel CPU Cache Poisoning","u":"https://invisiblethingslab.com/resources/misc09/smm_cache_fun.pdf","e":"Wojtczuk and Rutkowska (ITL), 2009","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Getting into the SMRAM: SMM Reloaded (slides)","u":"https://web.archive.org/web/20090419080356/http://cansecwest.com/csw09/csw09-duflot.pdf","e":"Duflot et al., CanSecWest 2009","s":"found the same cache-poisoning attack independently","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"A New Class of Vulnerabilities in SMI Handlers","u":"https://www.c7zero.info/stuff/ANewClassOfVulnInSMIHandlers_csw2015.pdf","e":"Intel ATR, CanSecWest 2015","s":"must-read on SMI handler pointer validation","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"How Many Million BIOSes Would You Like to Infect? (whitepaper)","u":"https://legbacore.com/Research_files/HowManyMillionBIOSesWouldYouLikeToInfect_Whitepaper_v1.pdf","e":"Kallenberg and Kovah (LegbaCore), 2015","s":"the LightEater SMM implant","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"The Memory Sinkhole: an x86 Design Flaw Allowing Universal Privilege Escalation (whitepaper)","u":"https://www.blackhat.com/docs/us-15/materials/us-15-Domas-The-Memory-Sinkhole-Unleashing-An-x86-Design-Flaw-Allowing-Universal-Privilege-Escalation-wp.pdf","e":"Christopher Domas, 2015","s":"remapping the APIC over SMRAM","b":"","g":"","a":"","ex":[{"l":"code","u":"https://github.com/xoreaxeaxeax/sinkhole"}],"k":"PDF"},{"t":"ThinkPwn","u":"https://github.com/Cr4sh/ThinkPwn","e":"Dmytro Oleksiuk (Cr4sh), 2016 onward","s":"Lenovo SMM exploitation and SMM backdoors, with very detailed READMEs","b":"","g":"","a":"","ex":[],"k":"Code"},{"t":"SmmBackdoor","u":"https://github.com/Cr4sh/SmmBackdoor","e":"Dmytro Oleksiuk (Cr4sh), 2016 onward","s":"Lenovo SMM exploitation and SMM backdoors, with very detailed READMEs","b":"","g":"","a":"","ex":[],"k":"Code"},{"t":"SmmBackdoorNg","u":"https://github.com/Cr4sh/SmmBackdoorNg","e":"Dmytro Oleksiuk (Cr4sh), 2016 onward","s":"Lenovo SMM exploitation and SMM backdoors, with very detailed READMEs","b":"","g":"","a":"","ex":[],"k":"Code"},{"t":"AMD Sinkclose: Universal Ring -2 Privilege Escalation","u":"https://ioactive.com/event/def-con-talk-amd-sinkclose-universal-ring-2-privilege-escalation/","e":"Nissim and Okupski (IOActive), 2024","s":"","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"BIOS/UEFI flash protection, boot scripts and Secure Boot","items":[{"t":"Attacking Intel BIOS","u":"https://invisiblethingslab.com/resources/bh09usa/Attacking%20Intel%20BIOS.pdf","e":"Wojtczuk and Tereshkin (ITL), 2009","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Implementing and Detecting an ACPI BIOS Rootkit","u":"https://www.blackhat.com/presentations/bh-federal-06/BH-Fed-06-Heasman.pdf","e":"John Heasman, 2006","s":"","b":"","g":"Firmware rootkits (2006–2007)","a":"","ex":[],"k":"PDF"},{"t":"Implementing and Detecting a PCI Rootkit","u":"https://www.blackhat.com/presentations/bh-dc-07/Heasman/Paper/bh-dc-07-Heasman-WP.pdf","e":"John Heasman, 2007 (PCI expansion ROMs)","s":"","b":"","g":"Firmware rootkits (2006–2007)","a":"","ex":[],"k":"PDF"},{"t":"Defeating Signed BIOS Enforcement","u":"https://www.legbacore.com/files/sites/default/files/publications/defeating-signed-bios-enforcement.pdf","e":"Kallenberg et al. (MITRE), 2013","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Extreme Privilege Escalation on Windows 8/UEFI Systems (whitepaper)","u":"https://www.legbacore.com/files/docs/us-14/materials/us-14-kallenberg-extreme-privilege-escalation-on-windows8-uefi-systems-wp.pdf","e":"Kallenberg et al., 2014","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Attacks on UEFI Security: Darth Venamis (whitepaper)","u":"https://bromiumlabs.files.wordpress.com/2015/01/venamis_whitepaper.pdf","e":"Wojtczuk and Kallenberg, on the S3 boot script","s":"","b":"","g":"S3 resume and flash write protection (2015)","a":"","ex":[],"k":"PDF"},{"t":"Speed Racer: Exploiting an Intel Flash Protection Race Condition (whitepaper)","u":"https://bromiumlabs.files.wordpress.com/2015/01/speed_racer_whitepaper.pdf","e":"Kallenberg and Wojtczuk","s":"","b":"","g":"S3 resume and flash write protection (2015)","a":"","ex":[],"k":"PDF"},{"t":"Thunderstrike: EFI Firmware Bootkits for Apple MacBooks","u":"https://trmm.net/Thunderstrike/","e":"Trammell Hudson, 2014","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Betraying the BIOS: Where the Guardians of the BIOS are Failing","u":"https://www.blackhat.com/docs/us-17/wednesday/us-17-Matrosov-Betraying-The-BIOS-Where-The-Guardians-Of-The-BIOS-Are-Failing.pdf","e":"Alex Matrosov, 2017","s":"Boot Guard and BIOS Guard","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"There's a Hole in the Boot (BootHole)","u":"https://eclypsium.com/research/theres-a-hole-in-the-boot/","e":"Eclypsium, 2020","s":"a GRUB2 Secure Boot bypass","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"LogoFAIL: The Dangers of Image Parsing During System Boot","u":"https://binarly.io/posts/finding_logofail_the_dangers_of_image_parsing_during_system_boot/","e":"Binarly, 2023","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Screwed Drivers","u":"https://github.com/eclypsium/Screwed-Drivers","e":"Eclypsium, 2019","s":"signed Windows drivers that expose MSR, physical-memory and SPI access","b":"","g":"","a":"","ex":[],"k":"Code"}]},{"title":"Firmware malware in the wild","items":[{"t":"LoJax: First UEFI Rootkit Found in the Wild","u":"https://www.welivesecurity.com/wp-content/uploads/2018/09/ESET-LoJax.pdf","e":"ESET, 2018","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"MosaicRegressor: Lurking in the Shadows of UEFI","u":"https://securelist.com/mosaicregressor/98849/","e":"Kaspersky, 2020","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"MoonBounce: The Dark Side of UEFI Firmware","u":"https://securelist.com/moonbounce-the-dark-side-of-uefi-firmware/105468/","e":"Kaspersky, 2022","s":"an implant in the SPI flash CORE_DXE module","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"CosmicStrand: A UEFI Firmware Rootkit","u":"https://securelist.com/cosmicstrand-uefi-firmware-rootkit/106973/","e":"Kaspersky, 2022","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"BlackLotus UEFI Bootkit: Myth Confirmed","u":"https://www.welivesecurity.com/2023/03/01/blacklotus-uefi-bootkit-myth-confirmed/","e":"ESET, 2023","s":"the first in-the-wild bootkit to bypass Secure Boot","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Evil Maid Goes After TrueCrypt","u":"https://theinvisiblethings.blogspot.com/2009/10/evil-maid-goes-after-truecrypt.html","e":"Rutkowska, 2009","s":"the post that named the \"evil maid\" attack","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Intel ME, AMT, TXT and Boot Guard","items":[{"t":"Introducing Ring -3 Rootkits","u":"https://invisiblethingslab.com/resources/bh09usa/Ring%20-3%20Rootkits.pdf","e":"Tereshkin and Wojtczuk (ITL), 2009","s":"code execution in the AMT/ME","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Attacking Intel Trusted Execution Technology (paper)","u":"https://invisiblethingslab.com/resources/bh09dc/Attacking%20Intel%20TXT%20-%20paper.pdf","e":"ITL, 2009","s":"","b":"","g":"Attacking Intel TXT","a":"","ex":[],"k":"PDF"},{"t":"Attacking Intel TXT via SINIT Code Execution Hijacking","u":"https://invisiblethingslab.com/resources/2011/Attacking_Intel_TXT_via_SINIT_hijacking.pdf","e":"ITL, 2011","s":"","b":"","g":"Attacking Intel TXT","a":"","ex":[],"k":"PDF"},{"t":"Intel ME Secrets (slides)","u":"https://recon.cx/2014/slides/Recon%202014%20Skochinsky.pdf","e":"Igor Skochinsky, 2014","s":"foundational ME reverse engineering","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"How to Hack a Turned-Off Computer, or Running Unsigned Code in Intel ME (whitepaper)","u":"https://www.blackhat.com/docs/eu-17/materials/eu-17-Goryachy-How-To-Hack-A-Turned-Off-Computer-Or-Running-Unsigned-Code-In-Intel-Management-Engine-wp.pdf","e":"Goryachy and Ermolov (Positive Technologies), 2017","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Undocumented x86 Instructions to Control the CPU at the Microarchitecture Level in Modern Intel Processors","u":"https://doi.org/10.26583/bit.2022.4.03","e":"Ermolov, Sklyarov and Goryachy, 2022/2023","s":"","b":"","g":"","a":"","ex":[],"k":"Paper"},{"t":"Intel Boot Guard research","u":"https://github.com/flothrone/bootguard","e":"Alexander Ermolov","s":"Boot Guard internals and bypasses","b":"","g":"","a":"","ex":[],"k":"Code"},{"t":"me_cleaner","u":"https://github.com/corna/me_cleaner","e":"","s":"","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"MEAnalyzer","u":"https://github.com/platomav/MEAnalyzer","e":"","s":"","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"unME11","u":"https://github.com/ptresearch/unME11","e":"","s":"","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"IntelME-JTAG","u":"https://github.com/ptresearch/IntelME-JTAG","e":"","s":"ME debugging over DCI","b":"","g":"Tools","a":"","ex":[],"k":"Code"}]},{"title":"AMD PSP and SEV","items":[{"t":"Insecure Until Proven Updated: Analyzing AMD SEV's Remote Attestation","u":"https://arxiv.org/abs/1908.11680","e":"Buhren et al., CCS 2019","s":"","b":"","g":"","a":"","ex":[],"k":"Paper"},{"t":"One Glitch to Rule Them All: Fault Injection Attacks Against AMD's SEV","u":"https://arxiv.org/abs/2108.04575","e":"Buhren et al., CCS 2021","s":"voltage glitching the AMD Secure Processor","b":"","g":"","a":"","ex":[],"k":"Paper"},{"t":"faulTPM: Exposing AMD fTPMs' Deepest Secrets","u":"https://arxiv.org/abs/2304.14717","e":"Jacob et al., 2023","s":"","b":"","g":"","a":"","ex":[],"k":"Paper"},{"t":"PSPTool","u":"https://github.com/PSPReverse/PSPTool","e":"","s":"a parser for AMD PSP firmware","b":"","g":"","a":"","ex":[],"k":"Code"}]},{"title":"PCIe, DMA, IOMMU and Thunderbolt","items":[{"t":"Following the White Rabbit: Software Attacks Against Intel VT-d","u":"https://invisiblethingslab.com/resources/2011/Software%20Attacks%20on%20Intel%20VT-d.pdf","e":"Wojtczuk and Rutkowska (ITL), 2011","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Thunderclap: Exploring Vulnerabilities in OS IOMMU Protection via DMA from Untrustworthy Peripherals","u":"https://thunderclap.io/thunderclap-paper-ndss2019.pdf","e":"Markettos et al., NDSS 2019","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Thunderspy: Breaking Thunderbolt Protocol Security","u":"https://thunderspy.io/assets/reports/breaking-thunderbolt-security-bjorn-ruytenberg-20200417.pdf","e":"Björn Ruytenberg, 2020","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"PCILeech","u":"https://github.com/ufrisk/pcileech","e":"Ulf Frisk","s":"the reference DMA attack toolkit and its documentation","b":"","g":"","a":"","ex":[],"k":"Code"}]},{"title":"TPM and attestation","items":[{"t":"New Results for Timing-Based Attestation","u":"https://www.legbacore.com/files/tc/sp2012/papers/4681a239.pdf","e":"Kovah et al. (MITRE), IEEE S&P 2012","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"TPM-Fail: TPM Meets Timing and Lattice Attacks","u":"https://tpm.fail/tpmfail.pdf","e":"Moghimi et al., USENIX Security 2020","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"CPU microcode and undocumented features","items":[{"t":"Reverse Engineering x86 Processor Microcode","u":"https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/koppe","e":"Koppe et al., USENIX Security 2017","s":"","b":"","g":"","a":"","ex":[{"l":"code","u":"https://github.com/RUB-SysSec/Microcode"}],"k":"Paper"},{"t":"Zen and the Art of Microcode Hacking (EntrySign)","u":"https://bughunters.google.com/blog/5424842357473280/zen-and-the-art-of-microcode-hacking","e":"Google, 2025","s":"forging AMD Zen microcode signatures","b":"","g":"","a":"","ex":[{"l":"PoC","u":"https://github.com/google/security-research/tree/master/pocs/cpus/entrysign"}],"k":"Article"},{"t":"uCodeDisasm","u":"https://github.com/chip-red-pill/uCodeDisasm","e":"","s":"a disassembler for Intel Atom microcode","b":"","g":"","a":"","ex":[],"k":"Code"},{"t":"sandsifter","u":"https://github.com/xoreaxeaxeax/sandsifter","e":"which fuzzes the x86 instruction set","s":"","b":"","g":"Domas's x86 tools","a":"","ex":[],"k":"Code"},{"t":"rosenbridge","u":"https://github.com/xoreaxeaxeax/rosenbridge","e":"the VIA C3 hidden-core backdoor","s":"","b":"","g":"Domas's x86 tools","a":"","ex":[],"k":"Code"}]},{"title":"Transient execution, side channels and faults","items":[{"t":"Spectre Attacks: Exploiting Speculative Execution","u":"https://spectreattack.com/spectre.pdf","e":"Kocher et al., IEEE S&P 2019","s":"","b":"","g":"The 2018 originals","a":"","ex":[],"k":"PDF"},{"t":"Meltdown: Reading Kernel Memory from User Space","u":"https://meltdownattack.com/meltdown.pdf","e":"Lipp et al., USENIX Security 2018","s":"","b":"","g":"The 2018 originals","a":"","ex":[],"k":"PDF"},{"t":"Foreshadow: Extracting the Keys to the Intel SGX Kingdom","u":"https://foreshadowattack.eu/foreshadow.pdf","e":"Van Bulck et al., USENIX Security 2018","s":"","b":"","g":"The 2018 originals","a":"","ex":[],"k":"PDF"},{"t":"RIDL, Fallout and ZombieLoad (MDS)","u":"https://mdsattacks.com/","e":"2019","s":"","b":"","g":"MDS family","a":"","ex":[],"k":"Article"},{"t":"ZombieLoad (paper)","u":"https://zombieloadattack.com/zombieload.pdf","e":"2019","s":"","b":"","g":"MDS family","a":"","ex":[],"k":"PDF"},{"t":"CacheOut","u":"https://cacheoutattack.com/","e":"2020","s":"","b":"","g":"MDS family","a":"","ex":[],"k":"Article"},{"t":"Plundervolt: Software-based Fault Injection Attacks against Intel SGX","u":"https://plundervolt.com/doc/plundervolt.pdf","e":"Murdock et al., IEEE S&P 2020","s":"","b":"","g":"Power and voltage","a":"","ex":[],"k":"PDF"},{"t":"VoltPillager: Hardware-based Fault Injection Attacks against Intel SGX","u":"https://www.usenix.org/conference/usenixsecurity21/presentation/chen-zitai","e":"Chen et al., USENIX Security 2021","s":"","b":"","g":"Power and voltage","a":"","ex":[],"k":"Paper"},{"t":"Platypus: Software-based Power Side-Channel Attacks on x86","u":"https://platypusattack.com/","e":"2020","s":"","b":"","g":"Power and voltage","a":"","ex":[],"k":"Article"},{"t":"Spectre-BHI (Branch History Injection)","u":"https://www.vusec.net/projects/bhi-spectre-bhb/","e":"2022","s":"","b":"","g":"Branch and return prediction","a":"","ex":[],"k":"Article"},{"t":"Retbleed","u":"https://comsec.ethz.ch/research/microarch/retbleed/","e":"2022","s":"","b":"","g":"Branch and return prediction","a":"","ex":[],"k":"Article"},{"t":"Inception","u":"https://comsec.ethz.ch/research/microarch/inception/","e":"2023","s":"","b":"","g":"Branch and return prediction","a":"","ex":[],"k":"Article"},{"t":"ÆPIC Leak","u":"https://aepicleak.com/","e":"2022, an architectural APIC bug","s":"","b":"","g":"Other leaks","a":"","ex":[],"k":"Article"},{"t":"Downfall: Exploiting Speculative Data Gathering","u":"https://downfall.page/media/downfall.pdf","e":"Daniel Moghimi, USENIX Security 2023","s":"","b":"","g":"Other leaks","a":"","ex":[],"k":"PDF"},{"t":"Flipping Bits in Memory Without Accessing Them (Rowhammer)","u":"https://users.ece.cmu.edu/~yoonguk/papers/kim-isca14.pdf","e":"Kim et al., ISCA 2014","s":"","b":"","g":"Rowhammer","a":"","ex":[],"k":"PDF"},{"t":"Exploiting the DRAM Rowhammer Bug to Gain Kernel Privileges","u":"https://googleprojectzero.blogspot.com/2015/03/exploiting-dram-rowhammer-bug-to-gain.html","e":"Google Project Zero, 2015","s":"","b":"","g":"Rowhammer","a":"","ex":[],"k":"Article"},{"t":"SGX-Step","u":"https://github.com/jovanbulck/sgx-step","e":"a framework for single-stepping enclaves","s":"","b":"","g":"Tooling","a":"","ex":[],"k":"Code"}]},{"title":"Virtualization rootkits","items":[{"t":"Subverting Vista Kernel for Fun and Profit (Blue Pill)","u":"https://www.blackhat.com/presentations/bh-usa-06/BH-US-06-Rutkowska.pdf","e":"Rutkowska, 2006","s":"the original hardware-virtualization rootkit","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Attacking Hypervisors via Firmware and Hardware","u":"https://www.c7zero.info/stuff/AttackingHypervisorsViaFirmware_bhusa15_dc23.pdf","e":"Intel ATR, 2015","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Essential specifications, tools and courses","items":[{"t":"Intel 64 and IA-32 Architectures Software Developer's Manual","u":"https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html","e":"especially Volume 3 (SMM, VMX, paging, APIC)","s":"","b":"","g":"Specifications","a":"","ex":[],"k":"Article"},{"t":"UEFI and PI specifications","u":"https://uefi.org/specifications","e":"","s":"the PI spec covers SEC, PEI, DXE and SMM","b":"","g":"Specifications","a":"","ex":[],"k":"Article"},{"t":"TCG PC Client Platform Firmware Profile","u":"https://trustedcomputinggroup.org/resource/pc-client-specific-platform-firmware-profile-specification/","e":"which defines TPM measured boot and the PCR layout","s":"","b":"","g":"Specifications","a":"","ex":[],"k":"Article"},{"t":"CHIPSEC","u":"https://github.com/chipsec/chipsec","e":"","s":"platform security assessment; its modules double as documentation of every check","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"UEFITool","u":"https://github.com/LongSoft/UEFITool","e":"","s":"a UEFI image parser and editor","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"efiXplorer","u":"https://github.com/binarly-io/efiXplorer","e":"","s":"UEFI reverse engineering in IDA","b":"","g":"Tools","a":"","ex":[],"k":"Code"},{"t":"OpenSecurityTraining2 YouTube channel","u":"https://www.youtube.com/@OpenSecurityTraining","e":"","s":"the links below go to the playlists, and the \"course\" links go to the full class.","b":"","g":"Courses and archives","a":"","ex":[],"k":"Article"},{"t":"c7zero.info","u":"https://www.c7zero.info/","e":"","s":"archives of Intel ATR and MITRE/LegbaCore papers","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"LegbaCore research","u":"https://legbacore.com/Research.html","e":"","s":"archives of Intel ATR and MITRE/LegbaCore papers","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Other zines worth knowing","items":[{"t":"Uninformed","u":"http://uninformed.org/","e":"2005–2008","s":"Uninformed is a Windows-kernel-focused journal, useful background for x86 kernel and hardware-protection work. Relevant articles","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Bypassing PatchGuard on Windows x64","u":"http://uninformed.org/?v=3&a=3","e":"","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Windows Kernel-mode Payload Fundamentals","u":"http://uninformed.org/?v=3&a=4","e":"","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"A Catalog of Windows Local Kernel-mode Backdoors","u":"http://uninformed.org/?v=8&a=2","e":"","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Bypassing Windows Hardware-enforced DEP","u":"http://uninformed.org/?v=2&a=4","e":"","s":"","b":"","g":"","a":"","ex":[],"k":"Article"}]}]},{"id":"usenix","file":"usenix-firmware-videos.md","name":"USENIX","family":"Papers","sections":[{"title":"Papers without a video","items":[{"t":"Symbolic Execution for BIOS Security","u":"https://www.usenix.org/conference/woot15/workshop-program/presentation/bazhaniuk","e":"WOOT 2015","s":"Intel (Bazhaniuk, Loucaides, Rosenbaum, Tuttle, Zimmer) runs S2E/KLEE on SMRAM snapshots to find SMM call-out bugs in UEFI variable handlers.","b":"Highly recommended","g":"UEFI, SMM and DMA","a":"","ex":[],"k":"Paper"},{"t":"Run-DMA","u":"https://www.usenix.org/conference/woot15/workshop-program/presentation/rushanan","e":"WOOT 2015","s":"Rushanan and Checkoway show that chained DMA transfers alone can perform arbitrary computation","b":"","g":"UEFI, SMM and DMA","a":"","ex":[],"k":"Paper"},{"t":"Hardware-Assisted Rootkits: Abusing Performance Counters on the ARM and x86 Architectures","u":"https://www.usenix.org/conference/woot16/workshop-program/presentation/spisak","e":"WOOT 2016","s":"Matt Spisak (Endgame) traps system calls with PMU interrupts without modifying the kernel image","b":"","g":"UEFI, SMM and DMA","a":"","ex":[],"k":"Paper"},{"t":"Design and Implementation of a TCG-based Integrity Measurement Architecture","u":"https://www.usenix.org/conference/13th-usenix-security-symposium/design-and-implementation-tcg-based-integrity-measurement","e":"USENIX Security 2004","s":"IBM's IMA measures everything from the BIOS up into applications and anchors it in the TPM; this became Linux IMA","b":"","g":"TPM and memory","a":"","ex":[],"k":"Paper"},{"t":"vTPM: Virtualizing the Trusted Platform Module","u":"https://www.usenix.org/conference/15th-usenix-security-symposium/vtpm-virtualizing-trusted-platform-module","e":"USENIX Security 2006","s":"IBM","b":"","g":"TPM and memory","a":"","ex":[],"k":"Paper"},{"t":"Lest We Remember: Cold Boot Attacks on Encryption Keys","u":"https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys","e":"USENIX Security 2008","s":"Halderman et al. on DRAM remanence and recovering disk-encryption keys","b":"","g":"TPM and memory","a":"","ex":[],"k":"Paper"},{"t":"Spectre Returns! Speculation Attacks using the Return Stack Buffer","u":"https://www.usenix.org/conference/woot18/presentation/koruyeh","e":"WOOT 2018","s":"","b":"","g":"Transient execution, SGX and Rowhammer","a":"","ex":[],"k":"Paper"},{"t":"Software Grand Exposure: SGX Cache Attacks Are Practical","u":"https://www.usenix.org/conference/woot17/workshop-program/presentation/brasser","e":"WOOT 2017","s":"","b":"","g":"Transient execution, SGX and Rowhammer","a":"","ex":[],"k":"Paper"},{"t":"Throwhammer: Rowhammer Attacks over the Network and Defenses","u":"https://www.usenix.org/conference/atc18/presentation/tatar","e":"ATC 2018","s":"VU Amsterdam hammers memory remotely over RDMA","b":"","g":"Transient execution, SGX and Rowhammer","a":"","ex":[],"k":"Paper"},{"t":"ZebRAM: Comprehensive and Compatible Software Protection Against Rowhammer Attacks","u":"https://www.usenix.org/conference/osdi18/presentation/konoth","e":"OSDI 2018","s":"","b":"","g":"Transient execution, SGX and Rowhammer","a":"","ex":[],"k":"Paper"},{"t":"BADFET: Defeating Modern Secure Boot Using Second-Order Pulsed Electromagnetic Fault Injection","u":"https://www.usenix.org/conference/woot17/workshop-program/presentation/cui","e":"WOOT 2017","s":"Ang Cui and Rick Housley (Red Balloon Security)","b":"","g":"Embedded secure boot and fault injection","a":"","ex":[],"k":"Paper"},{"t":"Shedding too much Light on a Microcontroller's Firmware Protection","u":"https://www.usenix.org/conference/woot17/workshop-program/presentation/obermaier","e":"WOOT 2017","s":"Fraunhofer AISEC on STM32 flash readout protection","b":"","g":"Embedded secure boot and fault injection","a":"","ex":[],"k":"Paper"},{"t":"fastboot oem vuln: Android Bootloader Vulnerabilities in Vendor Customizations","u":"https://www.usenix.org/conference/woot17/workshop-program/presentation/hay","e":"WOOT 2017","s":"Roee Hay on Secure Boot and device-locking bypasses in Motorola and OnePlus bootloaders","b":"","g":"Embedded secure boot and fault injection","a":"","ex":[],"k":"Paper"},{"t":"MIN()imum Failure: EMFI Attacks against USB Stacks","u":"https://www.usenix.org/conference/woot19/presentation/oflynn","e":"WOOT 2019","s":"Colin O'Flynn extracts secrets from a Trezor wallet and a SoloKey without opening the enclosure","b":"","g":"Embedded secure boot and fault injection","a":"","ex":[],"k":"Paper"}]}]},{"id":"poc-gtfo","file":"pocorgtfo-firmware-papers.md","name":"PoC||GTFO","family":"Zines","sections":[{"title":"SMM, PCIe and platform firmware","items":[{"t":"NetWatch: System Management Mode is not just for Governments","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/03-04.pdf","e":"0x03","s":"Wise and Potter: a network console running entirely in SMM. A great hands-on SMM introduction.","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"An Easter Egg in PCI Express","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/05-04.pdf","e":"0x05","s":"Jacob Torrey on PCIe configuration space","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"A Breakout Board for Mini-PCIe","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/05-07.pdf","e":"0x05","s":"Joe FitzPatrick","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"An Arbitrary Read Exploit for Ryzenfall","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/20-05.pdf","e":"0x20","s":"David Kaplan (AMD) on the AMD PSP vulnerability","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Memory Scrambling on Intel Sandy Bridge DDR3","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/18-09.pdf","e":"0x18","s":"How the memory controller scrambles DRAM contents (relevant to cold-boot attacks)","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"x86 internals, backdoors and weird machines","items":[{"t":"X86 is Turing-Complete without Data Fetches","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/15-11.pdf","e":"0x15","s":"Chris Domas","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Putting the VM in M/o/Vfuscator","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/12-05.pdf","e":"0x12","s":"Chris Domas","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Prototyping an RDRAND Backdoor in Bochs","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/03-06.pdf","e":"0x03","s":"","b":"","g":"CPU backdoors in Bochs","a":"","ex":[],"k":"PDF"},{"t":"Prototyping a Generic x86 Backdoor in Bochs","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/05-08.pdf","e":"0x05","s":"","b":"","g":"CPU backdoors in Bochs","a":"","ex":[],"k":"PDF"},{"t":"Extending AES-NI Backdoors","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/07-07.pdf","e":"0x07","s":"BSDaemon and Pirata","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"x86 Alchemy and Smuggling with Metalkit","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/06-05.pdf","e":"0x06","s":"Micah Elizabeth Scott on bare-metal x86","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Ghetto CFI for X86","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/11-07.pdf","e":"0x11","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"i386 Shellcode for Lazy Neighbors","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/05-10.pdf","e":"0x05","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Boot sectors and bootloaders (great for learning legacy BIOS boot)","items":[{"t":"AA55, the Magic Number","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/07-02.pdf","e":"0x07","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"This OS is a Boot Sector","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/04-03.pdf","e":"0x04","s":"","b":"","g":"Whole programs in a boot sector","a":"","ex":[],"k":"PDF"},{"t":"This Multiprocessing OS is a Boot Sector","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/05-06.pdf","e":"0x05","s":"SMP startup with the APIC","b":"","g":"Whole programs in a boot sector","a":"","ex":[],"k":"PDF"},{"t":"Tetranglix: This Tetris is a Boot Sector","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/03-08.pdf","e":"0x03","s":"","b":"","g":"Whole programs in a boot sector","a":"","ex":[],"k":"PDF"},{"t":"One Boot Sector PoC Deserves Another","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/11-04.pdf","e":"0x11","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"BootNoodle: A Palindromic Bootloader","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/21-10.pdf","e":"0x21","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Virtualization and side channels","items":[{"t":"Exploiting an Academic Hypervisor","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/08-06.pdf","e":"0x08","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Cross VM Communications","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/09-06.pdf","e":"0x09","s":"Sophia D'Antoine on covert channels between VMs","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Flush+Reload Side-Channel Attacks","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/14-04.pdf","e":"0x14","s":"Taylor Hornby","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Vector Multiplication as an IPC Primitive","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/19-10.pdf","e":"0x19","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Hardware: glitching, decapping and ROM extraction","items":[{"t":"Introduction to Reflux Decapsulation and Chip Photography","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/04-09.pdf","e":"0x04","s":"Travis Goodspeed","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"A Mask ROM Bit Extraction Tool","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/22-02.pdf","e":"0x22","s":"Travis Goodspeed","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Dumping Firmware from Tamagotchi Friends by Power Glitching","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/04-06.pdf","e":"0x04","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Extracting the Game Boy Advance BIOS ROM","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/16-07.pdf","e":"0x16","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Introduction to Delayering and Reversing PCBs","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/06-08.pdf","e":"0x06","s":"Joe Grand","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Cortex M0 Marionettes with SWD","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/10-05.pdf","e":"0x10","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Solving the Load Address; or, Fixing Useless Firmware Disassembly","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/21-13.pdf","e":"0x21","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Defusing the Qualcomm Dragon","u":"https://github.com/angea/pocorgtfo/blob/master/contents/articles/03-09.pdf","e":"0x03","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]}]},{"id":"paged-out","file":"pagedout-firmware-papers.md","name":"Paged Out!","family":"Zines","sections":[{"title":"BIOS, boot and TPM","items":[{"t":"Bypassing a WLAN/WWAN BIOS Whitelist on the Example of Lenovo G580","u":"https://pagedout.institute/download/PagedOut_003.pdf#page=17","e":"#3","s":"Patching a UEFI module that whitelists PCIe cards","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Stack Clashing the GRUB2 Bootloader","u":"https://pagedout.institute/download/PagedOut_008.pdf#page=88","e":"#8","s":"A bootloader memory-corruption technique","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Khazad-dûm: a TPM2 Secret Manager","u":"https://pagedout.institute/download/PagedOut_003.pdf#page=29","e":"#3","s":"Sealing secrets to the TPM","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Securing SSH Keys: ssh-tpm-agent","u":"https://pagedout.institute/download/PagedOut_008.pdf#page=90","e":"#8","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Bootcard","u":"https://pagedout.institute/download/PagedOut_001.pdf#page=25","e":"#1","s":"A bootable business card","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Cold Booting the Pi","u":"https://pagedout.institute/download/PagedOut_003.pdf#page=13","e":"#3","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Virtualization (Intel VT-x/EPT)","items":[{"t":"Leaking Guest Physical Addresses Using Intel Extended Page Table Translation","u":"https://pagedout.institute/download/PagedOut_003.pdf#page=55","e":"#3","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Leaking Host KASLR from Guest VMs Using Tagged TLB","u":"https://pagedout.institute/download/PagedOut_004.pdf#page=60","e":"#4","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Dodge This Pagefault: Trading #PF or EPT/#VE for a Benign #DB","u":"https://pagedout.institute/download/PagedOut_006.pdf#page=15","e":"#6","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"XenoboxX: Hardware Sandbox Toolkit","u":"https://pagedout.institute/download/PagedOut_008.pdf#page=38","e":"#8","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"x86 architecture","items":[{"t":"The Anatomy of an x86 Instruction","u":"https://pagedout.institute/download/PagedOut_002.pdf#page=9","e":"#2","s":"a one-page encoding reference","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Multi-bitness x86 Code","u":"https://pagedout.institute/download/PagedOut_001.pdf#page=8","e":"#1","s":"code that runs in 16-, 32- and 64-bit modes","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"The x86 Read Watchpoint That Doesn't Exist","u":"https://pagedout.institute/download/PagedOut_008.pdf#page=22","e":"#8","s":"debug registers","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Evolution of x86 Opcode Entropy","u":"https://pagedout.institute/download/PagedOut_009.pdf#page=58","e":"#9","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"}]},{"title":"Hardware security","items":[{"t":"Hardware Trojans Explained","u":"https://pagedout.institute/download/PagedOut_001.pdf#page=11","e":"#1","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Fully Generic Hardware Security Module","u":"https://pagedout.institute/download/PagedOut_007.pdf#page=24","e":"#7","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"The First Custom Silicon Demo Competition","u":"https://pagedout.institute/download/PagedOut_008.pdf#page=37","e":"#8","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"web viewer","u":"https://pagedout.institute/?page=issues.php","e":"","s":"for each issue.","b":"","g":"","a":"","ex":[],"k":"Article"}]}]},{"id":"phrack","file":"phrack-firmware-papers.md","name":"Phrack","family":"Zines","sections":[{"title":"SMM and BIOS","items":[{"t":"System Management Mode Hacks","u":"https://phrack.org/issues/65/system-management-mode-hacks.html","e":"#65 (2008)","s":"BSDaemon, coideloko and D0nAnd0n: SMM fundamentals and gaining access to SMRAM.","b":"Start here","g":"","a":"","ex":[],"k":"Article"},{"t":"A Real SMM Rootkit: Reversing and Hooking BIOS SMI Handlers","u":"https://phrack.org/issues/66/a-real-smm-rootkit.html","e":"#66 (2009)","s":"core collapse: patching real SMI handlers in the BIOS image","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Persistent BIOS Infection","u":"https://phrack.org/issues/66/persistent-bios-infection.html","e":"#66 (2009)","s":"Sacco and Ortega (Core Security): patching and reflashing an Award BIOS","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Hacking Deeper in the System","u":"https://phrack.org/issues/64/hacking-deeper-in-the-system.html","e":"#64 (2007)","s":"scythale: backdooring through the GPU and BIOS; a good introduction to x86 I/O ports and PCI","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"CPU internals and microcode","items":[{"t":"A CPU Backdoor","u":"https://phrack.org/issues/72/a-cpu-backdoor_md.html","e":"#72 (2025)","s":"uty on the VIA C3 ALTINST instructions and AMD's debug password, then building an Intel Goldmont microcode backdoor installed through coreboot","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Handling the Interrupt Descriptor Table","u":"https://phrack.org/issues/59/handling-the-interrupt-descriptor-table.html","e":"#59 (2002)","s":"x86 IDT internals","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Hijacking Linux Page Fault Handler","u":"https://phrack.org/issues/61/hijacking-linux-page-fault-handler.html","e":"#61 (2003)","s":"x86 paging and exceptions","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Bypassing CET & BTI with Functional Oriented Programming","u":"https://phrack.org/issues/71/bypassing-cet-and-bti-with-functional-oriented-programming_md.html","e":"#71 (2024)","s":"Intel CET and Arm BTI, the hardware control-flow-integrity features","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Hypervisors and virtualization","items":[{"t":"How to Hide a Hook: A Hypervisor for Rootkits","u":"https://phrack.org/issues/69/how-to-hide-a-hook-a-hypervisor-for-rootkits.html","e":"#69 (2016)","s":"a thin VT-x hypervisor","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"VM Escape: QEMU Case Study","u":"https://phrack.org/issues/70/vm-escape-qemu-case-study.html","e":"#70 (2021)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Tale of Two Hypervisor Bugs: Escaping from FreeBSD bhyve","u":"https://phrack.org/issues/70/tale-of-two-hypervisor-bugs-escaping-from-freebsd-bhyve.html","e":"#70 (2021)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Hypervisor Necromancy: Reanimating Kernel Protectors","u":"https://phrack.org/issues/70/hypervisor-necromancy-reanimating-kernel-protectors.html","e":"#70 (2021)","s":"emulating and attacking Samsung RKP","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Stealth Shell: A Fully Virtualized Attack Toolchain","u":"https://phrack.org/issues/71/stealth-shell-a-fully-virtualized-attack-toolchain_md.html","e":"#71 (2024)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Bootloaders and embedded systems","items":[{"t":"Hacking Grub for Fun & Profit","u":"https://phrack.org/issues/63/hacking-grub-for-fun-and-profit.html","e":"#63 (2005)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Hacking with Embedded Systems","u":"https://phrack.org/issues/63/hacking-with-embedded-systems.html","e":"#63 (2005)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Backdooring Juniper Firewalls","u":"https://phrack.org/issues/66/backdooring-juniper-firewalls.html","e":"#66 (2009)","s":"firmware backdoors in network appliances","b":"","g":"","a":"","ex":[],"k":"Article"}]}]},{"id":"tmp-0ut","file":"tmpout-firmware-papers.md","name":"tmp.0ut","family":"Zines","sections":[{"title":"Hypervisors and x86 at the hardware boundary","items":[{"t":"HVice: HyperVisor Intrusion Countermeasure Electronics","u":"https://tmpout.sh/3/24.html","e":"3 (2023)","s":"wintermute: hypervisor-based kernel integrity protection. The most relevant tmp.0ut article.","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Silent Syscall Hooking on arm64 Linux by Patching the svc Handler","u":"https://tmpout.sh/3/23.html","e":"3 (2023)","s":"Exception-vector-level hooking","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"XLAT is All You Need","u":"https://tmpout.sh/5/6.html","e":"5 (2026)","s":"A weird-machine trick using an x86 instruction","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Detecting Syscall Hooks with Side-Channels","u":"https://tmpout.sh/5/11.html","e":"5 (2026)","s":"Timing side channels as a detection tool","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Kernel-level internals","items":[{"t":"The Art of Linux Kernel Rootkit","u":"https://tmpout.sh/4/10.html","e":"Volume 4 (2025)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Static Kernel Patching Redux","u":"https://tmpout.sh/5/20.html","e":"Volume 5 (2026)","s":"revisits Phrack 60's Static Kernel Patching","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"A Deep Dive into How the Linux Kernel Loads Executable Files","u":"https://tmpout.sh/5/9.html","e":"Volume 5 (2026)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"In-Memory LKM Loading","u":"https://tmpout.sh/1/9.html","e":"Volume 1 (2021)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Fine-Grained Load-Time ASLR for ELF Executables on x86-64 Linux","u":"https://tmpout.sh/5/19.html","e":"Volume 5 (2026)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"}]},{"title":"Tiny x86 binaries (good for learning the instruction encoding)","items":[{"t":"Inside and Outside a 57-Byte x86-64 Linux ELF","u":"https://tmpout.sh/5/3.html","e":"Volume 5 (2026)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Cramming a Tiny Program into a Tiny ELF File","u":"https://tmpout.sh/3/22.html","e":"Volume 3 (2023)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"Writing Viruses in MIPS Assembly for Fun (and No Profit)","u":"https://tmpout.sh/1/12.html","e":"Volume 1 (2021)","s":"","b":"","g":"","a":"","ex":[],"k":"Article"},{"t":"awesome-elf","u":"https://github.com/tmpout/awesome-elf","e":"","s":"resource list is a good companion if you also work with Linux boot (UKI/EFI stub, kernel images).","b":"","g":"","a":"","ex":[],"k":"Code"}]}]},{"id":"poc","file":"poc-firmware-talks.md","name":"POC","family":"Conference slides","sections":[{"title":"BIOS, firmware and boot ROMs","items":[{"t":"VMware 0day or BIOS Boot Hijacking","u":"https://powerofcommunity.net/talk/2007/sun-bing","e":"2007","s":"","b":"","g":"","a":"Sun Bing","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2007/sunbing.pdf"}],"k":"Talk"},{"t":"Fun of Attacking Firmwares","u":"https://powerofcommunity.net/talk/2012/redhidden-silverbug","e":"2012","s":"","b":"","g":"","a":"RedHidden, silverbug","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2012/re&si.pdf"}],"k":"Talk"},{"t":"We Will Pwn U with Hardware","u":"https://powerofcommunity.net/talk/2012/mc-yaniv-miro","e":"2012","s":"","b":"","g":"","a":"Yaniv Miron, MC","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2012/mc&yaniv.pdf"}],"k":"Talk"},{"t":"Defeating Windows Security Features via Underlying Hardware","u":"https://powerofcommunity.net/talk/2013/mj0011","e":"2013","s":"","b":"","g":"","a":"MJ0011","ex":[],"k":"Talk"},{"t":"Security of Embedded Devices' Firmware: Fast and Furious at Large Scale","u":"https://powerofcommunity.net/talk/2015/andrei-costin","e":"2015","s":"","b":"","g":"","a":"Andrei Costin","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2015/andrei.pdf"}],"k":"Talk"},{"t":"The One Weird Trick SecureROM Hates (checkm8)","u":"https://powerofcommunity.net/talk/2019/luca-todesco","e":"2019","s":"","b":"","g":"","a":"Luca Todesco","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2019/Luca.pdf"}],"k":"Talk"},{"t":"Lights Out: Covertly Turning Off the ThinkPad Webcam LED","u":"https://powerofcommunity.net/talk/2024/andrey-konovalov","e":"2024","s":"","b":"","g":"","a":"Andrey Konovalov; reflashing webcam firmware","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2024/Andrey%20Konovalov,%20Lights%20Out%20-%20Covertly%20turning%20off%20the%20ThinkPad%20webcam%20LED%20indicator.pdf"}],"k":"Talk"},{"t":"Reverse Engineering a Firmware Blob: Taming an Unknown ISA","u":"https://powerofcommunity.net/talk/2026/rev-firmware-blob","e":"2026","s":"","b":"","g":"","a":"Seth Jenkins","ex":[],"k":"Talk"}]},{"title":"Fault injection and CPU attacks","items":[{"t":"Using Fault Injection for Turning Data Transfers into Arbitrary Execution","u":"https://powerofcommunity.net/talk/2019/cristofaro-mune-niek-timmers","e":"2019","s":"Mune and Timmers","b":"","g":"Fault injection","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2019/Niek.pdf"}],"k":"Talk"},{"t":"Arbitrary Code Execution on RISC-V Using Fault Injection","u":"https://powerofcommunity.net/talk/2020/praveen-vadnala-nils-wiersma","e":"2020","s":"","b":"","g":"Fault injection","a":"","ex":[],"k":"Talk"},{"t":"Cache Attacks on Various CPU Architectures","u":"https://powerofcommunity.net/talk/2020/jinbum-park","e":"2020","s":"","b":"","g":"Cache side channels","a":"","ex":[],"k":"Talk"},{"t":"Elevating the TrustZone to Achieve a Powerful Android Kernel Exploit","u":"https://powerofcommunity.net/talk/2021/tamir-zahavi-brunner","e":"2021","s":"","b":"","g":"TrustZone","a":"","ex":[],"k":"Talk"}]},{"title":"Hypervisors and virtualization","items":[{"t":"Hypervisor Vulnerability Research: State of the Art","u":"https://powerofcommunity.net/talk/2020/alisa-esage","e":"2020","s":"Alisa Esage","b":"","g":"Overview","a":"","ex":[],"k":"Talk"},{"t":"Attacking Hyper-V","u":"https://powerofcommunity.net/talk/2019/jaanus-kaap","e":"2019","s":"","b":"","g":"Hyper-V","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2019/Jaanus.pdf"}],"k":"Talk"},{"t":"qemu+kvm & xen pwn: VM Escape from 'Dark Portal'","u":"https://powerofcommunity.net/talk/2016/wei-xiao-qinghao-tang","e":"2016","s":"","b":"","g":"QEMU, KVM and Xen","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2016/wei.pdf"}],"k":"Talk"},{"t":"An Awesome Toolkit for Testing Virtualization Systems","u":"https://powerofcommunity.net/talk/2017/qinghao-tang","e":"2017","s":"","b":"","g":"QEMU, KVM and Xen","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2017/qinghao.pdf"}],"k":"Talk"},{"t":"VMware Workstation: Escaping via a New Route (Virtual Bluetooth)","u":"https://powerofcommunity.net/talk/2024/nguyen-hoang-thach","e":"2024","s":"","b":"","g":"VMware","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2024/Nguyen%20Hoang%20Thach,%20VMware%20Workstation%20-%20Escaping%20via%20a%20New%20Route%20-%20Virtual%20Bluetooth.pdf"}],"k":"Talk"},{"t":"Bug Tamer: Turning a Limited Heap Overflow into Full VMware Escape","u":"https://powerofcommunity.net/talk/2025/yongkang-jia-xiao-lei","e":"2025","s":"","b":"","g":"VMware","a":"","ex":[],"k":"Talk"},{"t":"One Bit to Escape: A Deterministic Guest-to-Host VM Escape on the QNX Hypervisor","u":"https://powerofcommunity.net/talk/2026/one-bit-to-escape","e":"2026","s":"","b":"","g":"QNX","a":"","ex":[],"k":"Talk"},{"t":"How to Implement a Virtual Machine Based Rootkit","u":"https://powerofcommunity.net/talk/2006/sunbing","e":"2006","s":"","b":"","g":"Rootkits","a":"","ex":[{"l":"PDF","u":"https://powerofcommunity.net/assets/v0/poc2006/sun.pdf"}],"k":"Talk"}]}]},{"id":"cansecwest","file":"cansecwest-firmware-videos.md","name":"CanSecWest","family":"Conference slides","sections":[{"title":"SMM and BIOS (slide decks)","items":[{"t":"Security Issues Related to Pentium System Management Mode","u":"https://web.archive.org/web/20060525002839/http://cansecwest.com:80/slides06/csw06-duflot.ppt","e":"2006","s":"Loïc Duflot et al.: the first public SMM attack. Historic.","b":"","g":"","a":"","ex":[],"k":"Slides"},{"t":"Getting into the SMRAM: SMM Reloaded","u":"https://web.archive.org/web/20090419080356/http://cansecwest.com/csw09/csw09-duflot.pdf","e":"2009","s":"Duflot et al.: SMM cache poisoning","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Runtime Firmware Integrity Verification","u":"https://web.archive.org/web/20110419193258/http://cansecwest.com:80/csw11/Duflot-Perez_runtime-firmware-integrity-verification.pdf","e":"2011","s":"Duflot and Perez on network-card firmware","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"All Your Boot Are Belong To Us (Intel part)","u":"https://web.archive.org/web/20150119173454/https://cansecwest.com/slides/2014/AllYourBoot_csw14-intel-final.pdf","e":"2014","s":"Joint Intel and MITRE talk: UEFI Secure Boot and SPI flash vulnerabilities","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"(MITRE part)","u":"https://web.archive.org/web/20150204033744/https://cansecwest.com/slides/2014/AllYourBoot_csw14-mitre-final.pdf","e":"2014","s":"Joint Intel and MITRE talk: UEFI Secure Boot and SPI flash vulnerabilities","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Platform Firmware Security Assessment with CHIPSEC","u":"https://web.archive.org/web/20150402143115/https://cansecwest.com/slides/2014/Platform%20Firmware%20Security%20Assessment%20wCHIPSEC-csw14-final.pdf","e":"2014","s":"The public release of CHIPSEC.","b":"Start here","g":"","a":"","ex":[],"k":"PDF"},{"t":"A New Class of Vulnerabilities in SMI Handlers","u":"https://web.archive.org/web/20150812223301/https://cansecwest.com/slides/2015/A%20New%20Class%20of%20Vulnin%20SMI%20-%20Andrew%20Furtak.pdf","e":"2015","s":"Intel ATR: pointer validation in SMI handlers. Must read for SMM.","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"How Many Million BIOSes Would You Like to Infect?","u":"https://web.archive.org/web/20150908075923/https://cansecwest.com/slides/2015/HowManyMillionBIOSWouldYouLikeToInfect_Corey.pptx","e":"2015","s":"Kallenberg and Kovah: LightEater, an SMM implant (PPTX)","b":"","g":"","a":"","ex":[],"k":"Slides"},{"t":"Attacks on UEFI Security","u":"https://web.archive.org/web/20150908083304/https://cansecwest.com/slides/2015/AttacksOnUEFI_Rafal.pptx","e":"2015","s":"Wojtczuk and Kallenberg: Darth Venamis, S3 boot script and SMM (PPTX)","b":"","g":"","a":"","ex":[],"k":"Slides"},{"t":"UEFI, Open Platforms, and the Defender's Dilemma","u":"https://web.archive.org/web/20150910231003/https://cansecwest.com/slides/2015/UEFI%20open%20platforms_Vincent.pptx","e":"2015","s":"Vincent Zimmer (UEFI architect) (PPTX)","b":"","g":"","a":"","ex":[],"k":"Slides"}]},{"title":"Secure Boot and CPU (slide decks)","items":[{"t":"Secure Boot (Scott Kelly)","u":"https://web.archive.org/web/20170706101953/https://cansecwest.com/slides/2017/CSW2017_ScottKelly_SecureBoot.pdf","e":"2017","s":"","b":"","g":"","a":"","ex":[],"k":"PDF"},{"t":"Reverse Engineering x86 Processor Microcode","u":"https://web.archive.org/web/20180404155605/https://cansecwest.com/slides/2018/Reverse%20Engineering%20x86%20Processor%20Microcode%20-%20Benjamin%20Kollenda%20and%20Philipp%20Koppe,%20Ruhr-University%20Bochum.pdf","e":"2018","s":"Kollenda and Koppe on AMD K8 and K10 microcode","b":"","g":"","a":"","ex":[],"k":"PDF"}]}]}],"links":[{"l":"← Bookmarks","u":"/bookmarks/"},{"l":"Video library","u":"/bookmarks/firmware-videos/"}]};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("pl." + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("pl." + k, JSON.stringify(v)); } catch {} },
+};
+
+let read = new Set(store.get("read", []));
+let recent = store.get("recent", []);
+let filters = Object.assign({ picks: false, pdf: false, unread: false }, store.get("filters", {}));
+let query = "";
+
+const ALL = [];
+const BY_URL = new Map();
+for (const g of D.guides) {
+  g.count = 0;
+  for (const s of g.sections) {
+    for (const it of s.items) {
+      it.guide = g;
+      it.pick = !!it.b || /^start here/i.test(s.title);
+      it.hay = [it.t, it.a, it.e, it.s, it.g, it.k, s.title, g.name].join(" ").toLowerCase();
+      g.count++;
+      ALL.push(it);
+      if (!BY_URL.has(it.u)) BY_URL.set(it.u, it);
+    }
+  }
+}
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const hue = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+
+function pass(it) {
+  if (filters.picks && !it.pick) return false;
+  if (filters.pdf && !(it.k === "PDF" || it.ex.some((x) => /\.pdf(#|$)/i.test(x.u)))) return false;
+  if (filters.unread && read.has(it.u)) return false;
+  return true;
+}
+
+function card(it, showGuide) {
+  const r = read.has(it.u);
+  const meta = [showGuide ? it.guide.name : "", it.a, it.e].filter(Boolean).map(esc).join(" · ");
+  const ex = it.ex.length ? `<div class="ex">${it.ex.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener" data-open="${esc(it.u)}">${esc(x.l)}</a>`).join("")}</div>` : "";
+  return `<article class="card${r ? " read" : ""}" data-u="${esc(it.u)}">
+<div class="row"><span class="kind k-${esc(it.k)}">${esc(it.k)}</span>${it.b ? `<span class="badge">${esc(it.b)}</span>` : ""}</div>
+<button class="rbtn" aria-pressed="${r}" title="Mark as read" aria-label="Mark as read">✓</button>
+<a class="t" href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>
+${meta ? `<div class="meta">${meta}</div>` : ""}${it.s ? `<p class="desc">${esc(it.s)}</p>` : ""}${ex}
+</article>`;
+}
+
+function uniq(items) {
+  const seen = new Set();
+  return items.filter((i) => !seen.has(i.u) && seen.add(i.u));
+}
+
+function grid(items, showGuide) {
+  let html = "", run = [], label = null;
+  const flush = () => {
+    if (run.length) html += (label ? `<h3 class="grp">${esc(label)}</h3>` : "") + `<div class="grid">${run.map((i) => card(i, showGuide)).join("")}</div>`;
+    run = [];
+  };
+  for (const it of items) {
+    if (it.g !== label) { flush(); label = it.g; }
+    run.push(it);
+  }
+  flush();
+  return html;
+}
+
+function viewHome() {
+  let html = "";
+  const rec = recent.map((u) => BY_URL.get(u)).filter(Boolean);
+  if (rec.length) html += `<h2 class="fam">Recently opened</h2><div class="strip">${rec.map((i) => card(i, true)).join("")}</div>`;
+  const picks = uniq(ALL.filter((i) => i.pick && pass(i)));
+  if (picks.length) html += `<h2 class="fam">Start here</h2><div class="strip">${picks.map((i) => card(i, true)).join("")}</div>`;
+  for (const fam of D.families) {
+    const gs = D.guides.filter((g) => g.family === fam);
+    if (!gs.length) continue;
+    html += `<h2 class="fam">${esc(fam)}</h2><div class="tiles">${gs.map((g) => `
+<a class="tile" href="#/${g.id}" style="--h:${hue(g.name)}"><b>${esc(g.name)}</b><span>${plural(g.count, "item")}</span></a>`).join("")}</div>`;
+  }
+  return html;
+}
+
+function viewGuide(g) {
+  let body = "";
+  g.sections.forEach((s, i) => {
+    const items = s.items.filter(pass);
+    if (items.length) body += `<section id="s${i}"><h2>${esc(s.title)}</h2>${grid(items, false)}</section>`;
+  });
+  return `<div class="ghead"><h1>${esc(g.name)}</h1><p class="sub">${plural(g.count, "item")}</p></div>
+<nav class="secnav" aria-label="Sections">${g.sections.map((s, i) => `<button class="chip" data-sec="${i}">${esc(s.title)}</button>`).join("")}</nav>
+${body || `<p class="empty">Nothing matches the filters.</p>`}`;
+}
+
+function viewSearch() {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = uniq(ALL.filter((i) => terms.every((t) => i.hay.includes(t)) && pass(i)));
+  if (!hits.length) return `<p class="empty">No matches for “${esc(query)}”.</p>`;
+  const shown = hits.map((i) => Object.assign(Object.create(i), { g: "" }));
+  return `<p class="sub" style="margin-top:14px">${plural(hits.length, "result")}</p>${grid(shown, true)}`;
+}
+
+function currentGuide() {
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, "").split("/")[0]);
+  return D.guides.find((g) => g.id === id);
+}
+
+function render() {
+  const g = currentGuide();
+  $("#title").textContent = g ? g.name : "Papers";
+  $("#brand").setAttribute("aria-label", g ? "Back to all sources" : "Home");
+  $("#main").innerHTML = query ? viewSearch() : g ? viewGuide(g) : viewHome();
+  for (const b of document.querySelectorAll(".chip[data-f]")) b.setAttribute("aria-pressed", filters[b.dataset.f]);
+}
+
+$("#foot").innerHTML = `${plural(BY_URL.size, "paper")} · ${D.guides.length} sources · built ${D.built}` +
+  (D.links || []).map((l) => ` · <a href="${esc(l.u)}">${esc(l.l)}</a>`).join("");
+
+function remember(u) {
+  recent = [u, ...recent.filter((x) => x !== u)].slice(0, 12);
+  store.set("recent", recent);
+}
+
+let timer;
+$("#q").addEventListener("input", (e) => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { query = e.target.value.trim(); render(); window.scrollTo(0, 0); }, 120);
+});
+window.addEventListener("hashchange", () => { query = ""; $("#q").value = ""; render(); window.scrollTo(0, 0); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape" && document.activeElement === $("#q")) { $("#q").value = ""; query = ""; render(); }
+});
+
+document.addEventListener("click", (e) => {
+  const f = e.target.closest(".chip[data-f]");
+  if (f) {
+    filters[f.dataset.f] = !filters[f.dataset.f];
+    store.set("filters", filters);
+    render();
+    return;
+  }
+  const sec = e.target.closest("[data-sec]");
+  if (sec) {
+    document.getElementById("s" + sec.dataset.sec)?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  const r = e.target.closest(".rbtn");
+  if (r) {
+    e.preventDefault();
+    const u = r.closest(".card").dataset.u;
+    read.has(u) ? read.delete(u) : read.add(u);
+    store.set("read", [...read]);
+    if (filters.unread) return render();
+    for (const c of document.querySelectorAll(".card")) {
+      if (c.dataset.u !== u) continue;
+      c.classList.toggle("read", read.has(u));
+      c.querySelector(".rbtn").setAttribute("aria-pressed", read.has(u));
+    }
+    return;
+  }
+  const x = e.target.closest(".ex a");
+  if (x) return remember(x.dataset.open);
+  const a = e.target.closest("a.t");
+  if (a) remember(a.closest(".card").dataset.u);
+});
+
+render();
+})();
+</script>
+</body>
+</html>
